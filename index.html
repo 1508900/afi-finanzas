@@ -3,109 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AFI — Generador de Presentaciones Didácticas</title>
+<title>AFI — Educación Financiera</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#062C3F;--blue:#0085CA;--lblue:#C8DAE2;--pale:#F3F3F3;--border:#e0e4e8}
+:root{--navy:#062C3F;--blue:#0085CA;--lblue:#C8DAE2;--pale:#F3F3F3;--border:#e0e4e8;--text:#1F2937;--muted:#6B7280}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;min-height:100vh;display:flex;flex-direction:column}
-header{background:#041E2C;padding:14px 28px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(0,133,202,.3)}
-.logo{height:28px;filter:brightness(0) invert(1)}
-header h1{font-size:16px;color:#fff;font-weight:600}
-header p{font-size:11px;color:rgba(255,255,255,.5);margin-top:1px}
-.main{display:grid;grid-template-columns:270px 1fr;flex:1;min-height:0;height:calc(100vh - 58px)}
-aside{background:#041E2C;overflow-y:auto;padding:10px 8px;display:flex;flex-direction:column;gap:3px}
+
+/* HEADER */
+header{background:#041E2C;padding:12px 24px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(0,133,202,.3);flex-shrink:0}
+.logo{height:26px;filter:brightness(0) invert(1)}
+header h1{font-size:15px;color:#fff;font-weight:600}
+header p{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
+.key-wrap{margin-left:auto;display:flex;align-items:center;gap:8px}
+.key-wrap label{font-size:10px;color:rgba(255,255,255,.5)}
+.key-wrap input{font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;width:180px}
+.key-status{font-size:10px;color:#4ade80}
+
+/* LAYOUT */
+.app{display:flex;flex:1;min-height:0;height:calc(100vh - 52px)}
+
+/* SIDEBAR */
+.sidebar{width:250px;flex-shrink:0;background:#041E2C;overflow-y:auto;padding:8px 6px;display:flex;flex-direction:column;gap:2px}
 .s-cat{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#0085CA;padding:0 6px;margin-top:10px;margin-bottom:2px}
 .s-cat:first-child{margin-top:2px}
-.t-btn{background:transparent;border:1px solid transparent;border-radius:7px;padding:7px 9px;cursor:pointer;display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;color:rgba(255,255,255,.65);transition:all .12s}
-.t-btn:hover{background:rgba(0,133,202,.1);border-color:rgba(0,133,202,.25);color:#fff}
-.t-btn.active{background:rgba(0,133,202,.22);border-color:#0085CA;color:#fff}
-.t-icon{font-size:14px;flex-shrink:0;margin-top:1px}
-.t-name{font-size:11.5px;font-weight:500;line-height:1.3}
-.t-desc{font-size:9.5px;color:rgba(255,255,255,.35);margin-top:1px;line-height:1.3}
-.t-btn.active .t-desc{color:rgba(0,133,202,.65)}
-.right{display:flex;flex-direction:column;min-width:0}
-.cfg{background:#fff;border-bottom:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.cfg-lbl{font-size:11.5px;color:#555;white-space:nowrap}
-.cfg select{font-size:12px;padding:6px 9px;border-radius:6px;border:1px solid #ccc;background:#f9fafb;color:#333}
+.t-btn{background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 8px;cursor:pointer;display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;color:rgba(255,255,255,.65);transition:all .12s}
+.t-btn:hover{background:rgba(0,133,202,.1);border-color:rgba(0,133,202,.2);color:#fff}
+.t-btn.active{background:rgba(0,133,202,.2);border-color:#0085CA;color:#fff}
+.t-icon{font-size:13px;flex-shrink:0;margin-top:1px}
+.t-name{font-size:11px;font-weight:500;line-height:1.3}
+.t-desc{font-size:9px;color:rgba(255,255,255,.35);margin-top:1px;line-height:1.3}
+.t-btn.active .t-desc{color:rgba(0,133,202,.6)}
+
+/* MAIN CONTENT */
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+
+/* CONFIG BAR */
+.cfg{background:#fff;border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.cfg-lbl{font-size:11px;color:#555;white-space:nowrap}
+.cfg select{font-size:11px;padding:5px 7px;border-radius:6px;border:1px solid #ccc;background:#f9fafb;color:#333}
 .lvl-toggle{display:flex;border:1px solid #ccc;border-radius:6px;overflow:hidden}
-.lvl-btn{background:transparent;border:none;padding:5px 12px;font-size:12px;cursor:pointer;color:#555;font-family:inherit}
+.lvl-btn{background:transparent;border:none;padding:4px 10px;font-size:11px;cursor:pointer;color:#555;font-family:inherit;transition:all .12s}
 .lvl-btn.on{background:var(--navy);color:#fff}
-.gen-btn{margin-left:auto;background:var(--navy);color:#fff;border:none;border-radius:7px;padding:7px 18px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .15s}
-.gen-btn:hover{background:#0a3d58}
-.gen-btn:disabled{opacity:.4;cursor:not-allowed}
-.output{flex:1;overflow-y:auto;padding:16px;background:#f5f6f7}
-.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;opacity:.5;text-align:center}
-.empty-icon{font-size:48px}
-.empty h3{font-size:15px;font-weight:600;color:#333}
-.empty p{font-size:12px;color:#666;max-width:260px;line-height:1.5}
-.prog-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px}
-.spin{width:36px;height:36px;border:3px solid #dde3ea;border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}
+
+.btn{border:none;border-radius:7px;padding:7px 14px;font-size:11.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;font-family:inherit;white-space:nowrap}
+.btn-navy{background:var(--navy);color:#fff;margin-left:auto}
+.btn-navy:hover{background:#0a3d58}
+.btn-navy:disabled{opacity:.4;cursor:not-allowed}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#006faa}
+.btn-blue:disabled{opacity:.4;cursor:not-allowed}
+.btn-outline{background:#f9fafb;color:#374151;border:1px solid #CBD5E0}
+.btn-outline:hover{background:#EEF7FC;border-color:var(--blue)}
+
+/* CONTENT AREA - two panels */
+.content-area{flex:1;display:flex;min-height:0;overflow:hidden}
+
+/* LEFT: slides list */
+.slides-panel{flex:1;overflow-y:auto;padding:14px;background:#f5f6f7;min-width:0}
+.slides-list{display:flex;flex-direction:column;gap:8px;max-width:700px;margin:0 auto}
+
+/* RIGHT: editor */
+.editor-panel{width:320px;flex-shrink:0;background:#fff;border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.editor-panel.hidden{display:none}
+.editor-header{background:var(--navy);padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.editor-header h3{font-size:12px;color:#fff;font-weight:600}
+.editor-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.editor-field label{font-size:10px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.editor-field input,.editor-field textarea,.editor-field select{width:100%;font-size:12px;padding:7px 9px;border:1px solid var(--border);border-radius:6px;font-family:inherit;color:var(--text);background:#f9fafb;resize:vertical}
+.editor-field textarea{min-height:70px}
+.editor-field input:focus,.editor-field textarea:focus{outline:none;border-color:var(--blue);background:#fff}
+.items-list{display:flex;flex-direction:column;gap:4px}
+.item-row{display:flex;gap:4px;align-items:flex-start}
+.item-row textarea{flex:1;font-size:11.5px;padding:5px 7px;border:1px solid var(--border);border-radius:5px;font-family:inherit;resize:vertical;min-height:44px;color:var(--text)}
+.item-row textarea:focus{outline:none;border-color:var(--blue)}
+.item-del{background:#fee2e2;border:none;border-radius:5px;width:26px;height:26px;cursor:pointer;color:#dc2626;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.item-del:hover{background:#fecaca}
+.add-item-btn{background:#EEF7FC;border:1px dashed var(--blue);border-radius:6px;padding:6px;width:100%;cursor:pointer;font-size:11px;color:var(--blue);font-family:inherit}
+.add-item-btn:hover{background:#dbeeff}
+.editor-footer{padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:6px}
+
+/* SLIDE CARDS */
+.sc{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:pointer;transition:all .15s;position:relative}
+.sc:hover{border-color:var(--blue);box-shadow:0 2px 8px rgba(0,133,202,.15)}
+.sc.selected{border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,133,202,.3)}
+.sc-toolbar{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0;transition:opacity .15s}
+.sc:hover .sc-toolbar{opacity:1}
+.sc.selected .sc-toolbar{opacity:1}
+.sc-tool{background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:5px;width:26px;height:26px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center}
+.sc-tool:hover{background:#EEF7FC;border-color:var(--blue)}
+.sc-tool.del:hover{background:#fee2e2;border-color:#dc2626}
+.sh{background:var(--navy);padding:10px 14px;display:flex;align-items:center;gap:7px}
+.sh.cover{padding:16px 14px;flex-direction:column;align-items:flex-start}
+.sh.sect{padding:14px;flex-direction:column;align-items:flex-start}
+.snum{background:var(--blue);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px;flex-shrink:0}
+.stitle{font-size:12.5px;font-weight:600;color:#fff;line-height:1.3}
+.sh.cover .stitle{font-size:16px;margin-top:5px}
+.sh.sect .stitle{font-size:18px;margin-top:4px}
+.stag{font-size:9px;background:rgba(0,133,202,.3);color:#C8DAE2;padding:2px 6px;border-radius:4px;margin-left:auto;white-space:nowrap;flex-shrink:0}
+.sb{padding:10px 14px}
+.sb p{font-size:11px;color:#4B5563;line-height:1.6;margin-bottom:6px}
+.sb ul{list-style:none;display:flex;flex-direction:column;gap:4px;padding:0}
+.sb li{font-size:11px;color:var(--text);padding:5px 8px 5px 22px;background:#EEF7FC;border-radius:5px;border-left:3px solid var(--blue);position:relative;line-height:1.5}
+.sb li::before{content:"▸";position:absolute;left:7px;color:var(--blue);font-size:9px;top:7px}
+.sb blockquote{border-left:4px solid var(--blue);padding:8px 10px;background:#EEF7FC;border-radius:0 5px 5px 0;font-size:11px;color:var(--navy);font-style:italic;line-height:1.6}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc{background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:8px}
+.cc h4{font-size:9px;font-weight:600;color:var(--blue);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.idx-list{display:flex;flex-direction:column;gap:4px}
+.idx-item{display:flex;align-items:center;gap:7px;padding:5px 8px;background:#f0f7ff;border-radius:5px;font-size:11px;color:var(--text)}
+.idx-n{background:var(--navy);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}
+
+/* EMPTY / LOADING / ERROR */
+.center-msg{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;text-align:center;padding:30px}
+.center-msg .icon{font-size:42px;opacity:.4}
+.center-msg h3{font-size:14px;font-weight:600;color:#333;opacity:.6}
+.center-msg p{font-size:11.5px;color:#888;max-width:260px;line-height:1.5}
+.prog-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px}
+.spin{width:32px;height:32px;border:3px solid #dde3ea;border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.prog-lbl{font-size:13px;color:#555;text-align:center;max-width:320px}
-.prog-track{width:320px;height:6px;background:#dde3ea;border-radius:20px;overflow:hidden}
+.prog-lbl{font-size:12px;color:#555;text-align:center;max-width:300px}
+.prog-track{width:280px;height:5px;background:#dde3ea;border-radius:20px;overflow:hidden}
 .prog-bar{height:100%;background:var(--blue);border-radius:20px;transition:width .4s ease;width:5%}
 .prog-pct{font-size:11px;color:#999}
-.slides{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto}
-.sc{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05)}
-.sh{background:var(--navy);padding:11px 16px;display:flex;align-items:center;gap:8px}
-.sh.cover{padding:20px 16px;flex-direction:column;align-items:flex-start}
-.sh.sect{padding:16px;flex-direction:column;align-items:flex-start}
-.snum{background:var(--blue);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;flex-shrink:0}
-.stitle{font-size:13.5px;font-weight:600;color:#fff;line-height:1.3}
-.sh.cover .stitle{font-size:18px;margin-top:7px}
-.sh.sect .stitle{font-size:22px;margin-top:5px}
-.stag{font-size:9px;background:rgba(0,133,202,.3);color:#C8DAE2;padding:2px 7px;border-radius:4px;margin-left:auto;white-space:nowrap}
-.sb{padding:13px 16px}
-.sb p{font-size:12px;color:#4B5563;line-height:1.65;margin-bottom:8px}
-.sb p:last-child{margin-bottom:0}
-.sb ul{list-style:none;display:flex;flex-direction:column;gap:5px;padding:0}
-.sb li{font-size:12px;color:#1F2937;padding:7px 10px 7px 26px;background:#EEF7FC;border-radius:6px;border-left:3px solid var(--blue);position:relative;line-height:1.5}
-.sb li::before{content:"▸";position:absolute;left:9px;color:var(--blue);font-size:10px;top:8px}
-.sb blockquote{border-left:4px solid var(--blue);padding:10px 13px;background:#EEF7FC;border-radius:0 6px 6px 0;font-size:13px;color:var(--navy);font-style:italic;line-height:1.6}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cc{background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:10px}
-.cc h4{font-size:9.5px;font-weight:600;color:var(--blue);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
-.idx-list{display:flex;flex-direction:column;gap:5px}
-.idx-item{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#f0f7ff;border-radius:6px;font-size:12px;color:#1F2937}
-.idx-n{background:var(--navy);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}
-.acts{background:#fff;border-top:1px solid var(--border);padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap}
-.ab{font-size:12px;padding:6px 13px;border-radius:7px;cursor:pointer;border:1px solid #CBD5E0;background:#f9fafb;color:#374151;display:flex;align-items:center;gap:5px;transition:all .12s;font-family:inherit}
-.ab:hover{background:#EEF7FC;border-color:var(--blue)}
-.ab.dl{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
-.ab.dl:hover{background:#006faa}
-.ab:disabled{opacity:.4;cursor:not-allowed}
-.err{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;text-align:center}
-.err h3{font-size:14px;font-weight:600;color:#333}
-.err p{font-size:12px;color:#666;max-width:300px;line-height:1.5}
+
+/* BOTTOM BAR */
+.bottom-bar{background:#fff;border-top:1px solid var(--border);padding:9px 16px;display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0;align-items:center}
+.slide-count{font-size:11px;color:#9CA3AF;margin-left:auto}
+
+/* DRAG HANDLE */
+.drag-handle{position:absolute;left:6px;top:50%;transform:translateY(-50%);color:#ccc;font-size:16px;cursor:grab;opacity:0;transition:opacity .15s}
+.sc:hover .drag-handle{opacity:1}
+
+/* ADD SLIDE BTN */
+.add-slide-btn{background:#f0f7ff;border:2px dashed var(--blue);border-radius:8px;padding:10px;width:100%;cursor:pointer;font-size:12px;color:var(--blue);font-family:inherit;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px;max-width:700px;margin:0 auto}
+.add-slide-btn:hover{background:#dbeeff}
 </style>
 </head>
 <body>
+
 <header>
   <img class="logo" src="data:image/png;base64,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" alt="AFI">
   <div>
-    <h1>Generador de Presentaciones Didácticas</h1>
-    <p>Finanzas · Economía · Mercados — Estilo corporativo AFI</p>
+    <h1>AFI — Educación Financiera</h1>
+    <p>Generador de presentaciones didácticas</p>
   </div>
-  <div id="apiBox" style="margin-left:auto;display:flex;align-items:center;gap:8px">
-    <label style="font-size:11px;color:rgba(255,255,255,.6)">API Key:</label>
-    <input id="apiKey" type="password" placeholder="sk-ant-..." style="font-size:11px;padding:5px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;width:200px" oninput="saveKey()">
-    <span id="keyStatus" style="font-size:10px;color:rgba(255,255,255,.5)"></span>
+  <div class="key-wrap">
+    <label>API Key:</label>
+    <input id="apiKey" type="password" placeholder="sk-ant-..." oninput="saveKey()">
+    <span class="key-status" id="keyStatus"></span>
   </div>
 </header>
 
-<div class="main">
-  <aside id="sidebar">
+<div class="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
     <div class="s-cat">Finanzas Personales</div>
     <button class="t-btn" data-name="Finanzas personales: presupuesto, ahorro e inversión" onclick="sel(this)"><span class="t-icon">👤</span><div><div class="t-name">Finanzas personales</div><div class="t-desc">Presupuesto, ahorro, planificación</div></div></button>
     <button class="t-btn" data-name="Planificación financiera personal y jubilación" onclick="sel(this)"><span class="t-icon">🏡</span><div><div class="t-name">Planificación y jubilación</div><div class="t-desc">Ciclo vital, pensiones, EPSV</div></div></button>
-    <button class="t-btn" data-name="Crédito, deuda e hipotecas: conceptos y riesgos" onclick="sel(this)"><span class="t-icon">🏦</span><div><div class="t-name">Crédito, deuda e hipotecas</div><div class="t-desc">TAE, amortización, riesgo</div></div></button>
-
+    <button class="t-btn" data-name="Crédito, deuda e hipotecas" onclick="sel(this)"><span class="t-icon">🏦</span><div><div class="t-name">Crédito, deuda e hipotecas</div><div class="t-desc">TAE, amortización, riesgo</div></div></button>
     <div class="s-cat">Fundamentos</div>
     <button class="t-btn" data-name="Valor temporal del dinero y matemática financiera" onclick="sel(this)"><span class="t-icon">⏱️</span><div><div class="t-name">Valor temporal del dinero</div><div class="t-desc">VAN, TIR, descuento</div></div></button>
     <button class="t-btn" data-name="Inflación, tipos de interés y política monetaria" onclick="sel(this)"><span class="t-icon">💹</span><div><div class="t-name">Inflación y tipos de interés</div><div class="t-desc">IPC, BCE, curva de tipos</div></div></button>
     <button class="t-btn" data-name="Riesgo y rentabilidad: fundamentos estadísticos y financieros" onclick="sel(this)"><span class="t-icon">📐</span><div><div class="t-name">Riesgo y rentabilidad</div><div class="t-desc">Volatilidad, Sharpe, correlación</div></div></button>
     <button class="t-btn" data-name="Mercados financieros: estructura, participantes y funcionamiento" onclick="sel(this)"><span class="t-icon">🌐</span><div><div class="t-name">Mercados financieros</div><div class="t-desc">Estructura, participantes, índices</div></div></button>
-
     <div class="s-cat">Gestión de Activos</div>
     <button class="t-btn" data-name="Asset allocation: asignación estratégica y táctica de activos" onclick="sel(this)"><span class="t-icon">🎯</span><div><div class="t-name">Asset allocation</div><div class="t-desc">Asignación estratégica y táctica</div></div></button>
     <button class="t-btn" data-name="Gestión de riesgos en carteras de inversión: VaR, drawdown y cobertura" onclick="sel(this)"><span class="t-icon">🛡️</span><div><div class="t-name">Gestión de riesgos</div><div class="t-desc">VaR, drawdown, cobertura</div></div></button>
@@ -113,134 +173,129 @@ aside{background:#041E2C;overflow-y:auto;padding:10px 8px;display:flex;flex-dire
     <button class="t-btn" data-name="Benchmark, alfa, beta y medidas de performance en gestión de carteras" onclick="sel(this)"><span class="t-icon">📊</span><div><div class="t-name">Benchmark y performance</div><div class="t-desc">Alfa, beta, Sharpe, información</div></div></button>
     <button class="t-btn" data-name="Gestión activa vs gestión pasiva: ETFs, indexación y costes" onclick="sel(this)"><span class="t-icon">⚖️</span><div><div class="t-name">Gestión activa vs pasiva</div><div class="t-desc">ETFs, indexación, costes</div></div></button>
     <button class="t-btn" data-name="Construcción y optimización de carteras: teoría moderna de Markowitz" onclick="sel(this)"><span class="t-icon">🏗️</span><div><div class="t-name">Construcción de carteras</div><div class="t-desc">Markowitz, frontera eficiente</div></div></button>
-
     <div class="s-cat">Renta Fija</div>
     <button class="t-btn" data-name="Renta fija: bonos, tipos, cupones y valoración" onclick="sel(this)"><span class="t-icon">📋</span><div><div class="t-name">Bonos y valoración</div><div class="t-desc">Precio, yield, cupón, TIR</div></div></button>
     <button class="t-btn" data-name="Duración, convexidad y sensibilidad de bonos a tipos de interés" onclick="sel(this)"><span class="t-icon">📏</span><div><div class="t-name">Duración y convexidad</div><div class="t-desc">Sensibilidad al tipo de interés</div></div></button>
     <button class="t-btn" data-name="Mercado de crédito: spreads, rating y deuda corporativa" onclick="sel(this)"><span class="t-icon">🏢</span><div><div class="t-name">Crédito corporativo</div><div class="t-desc">Spreads, rating, high yield</div></div></button>
-
     <div class="s-cat">Renta Variable</div>
     <button class="t-btn" data-name="Métodos de valoración de acciones: DCF, múltiplos comparables y DDM" onclick="sel(this)"><span class="t-icon">🔍</span><div><div class="t-name">Valoración de acciones</div><div class="t-desc">DCF, PER, múltiplos, DDM</div></div></button>
     <button class="t-btn" data-name="Fuentes de retorno en renta variable: dividendos, recompras y crecimiento de beneficios" onclick="sel(this)"><span class="t-icon">💰</span><div><div class="t-name">Fuentes de retorno</div><div class="t-desc">Dividendos, buybacks, EPS</div></div></button>
     <button class="t-btn" data-name="Análisis fundamental y análisis técnico en bolsa" onclick="sel(this)"><span class="t-icon">📈</span><div><div class="t-name">Análisis fundamental y técnico</div><div class="t-desc">Estados financieros, gráficos</div></div></button>
     <button class="t-btn" data-name="Factor investing: value, growth, quality y momentum en renta variable" onclick="sel(this)"><span class="t-icon">✨</span><div><div class="t-name">Factor investing</div><div class="t-desc">Value, growth, quality, momentum</div></div></button>
-
-    <div class="s-cat">Inversiones Alternativas</div>
+    <div class="s-cat">Alternativos</div>
     <button class="t-btn" data-name="Inversiones alternativas vs gestión tradicional: private equity, hedge funds y real assets" onclick="sel(this)"><span class="t-icon">🌿</span><div><div class="t-name">Inversiones alternativas</div><div class="t-desc">PE, hedge funds, real assets</div></div></button>
     <button class="t-btn" data-name="Private equity y venture capital: fundamentos, LBO y valoración" onclick="sel(this)"><span class="t-icon">🚀</span><div><div class="t-name">Private equity y VC</div><div class="t-desc">LBO, venture, valoración</div></div></button>
     <button class="t-btn" data-name="Inmobiliario como activo de inversión: REITs, yields y ciclos" onclick="sel(this)"><span class="t-icon">🏘️</span><div><div class="t-name">Real estate e inmobiliario</div><div class="t-desc">REITs, yields, ciclos</div></div></button>
-
     <div class="s-cat">Derivados</div>
     <button class="t-btn" data-name="Derivados financieros: opciones, futuros, forwards y swaps" onclick="sel(this)"><span class="t-icon">🔄</span><div><div class="t-name">Derivados: visión general</div><div class="t-desc">Opciones, futuros, swaps</div></div></button>
     <button class="t-btn" data-name="Opciones financieras: estrategias, valoración Black-Scholes y griegas" onclick="sel(this)"><span class="t-icon">📐</span><div><div class="t-name">Opciones y Black-Scholes</div><div class="t-desc">Puts, calls, griegas, primas</div></div></button>
     <button class="t-btn" data-name="Cobertura y gestión de riesgos con derivados financieros" onclick="sel(this)"><span class="t-icon">🛡️</span><div><div class="t-name">Cobertura con derivados</div><div class="t-desc">Hedging, ratio óptimo, casos</div></div></button>
-
     <div class="s-cat">Behavioral Finance</div>
     <button class="t-btn" data-name="Behavioral finance: sesgos cognitivos y emocionales en inversión" onclick="sel(this)"><span class="t-icon">🧠</span><div><div class="t-name">Behavioral finance</div><div class="t-desc">Sesgos, heurísticas, irracionalidad</div></div></button>
-    <button class="t-btn" data-name="Heurísticas y sesgos cognitivos: anclaje, disponibilidad y representatividad" onclick="sel(this)"><span class="t-icon">⚡</span><div><div class="t-name">Heurísticas y sesgos cognitivos</div><div class="t-desc">Anclaje, disponibilidad, confirmación</div></div></button>
+    <button class="t-btn" data-name="Heurísticas y sesgos cognitivos: anclaje, disponibilidad y representatividad" onclick="sel(this)"><span class="t-icon">⚡</span><div><div class="t-name">Heurísticas y sesgos</div><div class="t-desc">Anclaje, disponibilidad, confirmación</div></div></button>
     <button class="t-btn" data-name="Sesgos emocionales: aversión a la pérdida, exceso de confianza y efecto disposición" onclick="sel(this)"><span class="t-icon">💭</span><div><div class="t-name">Sesgos emocionales</div><div class="t-desc">Pérdida, confianza, disposición</div></div></button>
     <button class="t-btn" data-name="Comportamiento colectivo y mercados: burbujas, herd behavior y animal spirits" onclick="sel(this)"><span class="t-icon">🐑</span><div><div class="t-name">Comportamiento colectivo</div><div class="t-desc">Burbujas, herd behavior</div></div></button>
-
-    <div class="s-cat">Temas Adicionales</div>
-    <button class="t-btn" data-name="Inversión ESG y sostenible: criterios ambientales, sociales y de gobernanza" onclick="sel(this)"><span class="t-icon">🌱</span><div><div class="t-name">Inversión ESG y sostenible</div><div class="t-desc">Criterios ASG, impacto, regulación</div></div></button>
-    <button class="t-btn" data-name="Finanzas cuantitativas y modelos de factor en gestión de carteras" onclick="sel(this)"><span class="t-icon">🤖</span><div><div class="t-name">Finanzas cuantitativas</div><div class="t-desc">Modelos, factores, quant strategies</div></div></button>
+    <div class="s-cat">Adicionales</div>
+    <button class="t-btn" data-name="Inversión ESG y sostenible: criterios ambientales, sociales y de gobernanza" onclick="sel(this)"><span class="t-icon">🌱</span><div><div class="t-name">Inversión ESG</div><div class="t-desc">Criterios ASG, impacto, regulación</div></div></button>
+    <button class="t-btn" data-name="Finanzas cuantitativas y modelos de factor en gestión de carteras" onclick="sel(this)"><span class="t-icon">🤖</span><div><div class="t-name">Finanzas cuantitativas</div><div class="t-desc">Modelos, factores, quant</div></div></button>
     <button class="t-btn" data-name="Macroeconomía para inversores: ciclos económicos, indicadores y regímenes de mercado" onclick="sel(this)"><span class="t-icon">🌍</span><div><div class="t-name">Macro para inversores</div><div class="t-desc">Ciclos, indicadores, regímenes</div></div></button>
-  </aside>
+  </div>
 
-  <div class="right">
+  <!-- MAIN -->
+  <div class="main">
+    <!-- CONFIG -->
     <div class="cfg">
       <span class="cfg-lbl">Nivel:</span>
       <div class="lvl-toggle">
         <button class="lvl-btn on" id="lvlF" onclick="setLvl('facil')">🎓 Fácil</button>
         <button class="lvl-btn" id="lvlT" onclick="setLvl('tecnico')">🔬 Técnico</button>
       </div>
-      <span class="cfg-lbl">Nº slides:</span>
-      <select id="nsl">
-        <option value="10">10</option>
-        <option value="15">15</option>
-        <option value="20">20</option>
-        <option value="25">25</option>
-        <option value="30">30</option>
-        <option value="40">40</option>
-        <option value="50" selected>50</option>
-      </select>
-      <button class="gen-btn" id="genBtn" disabled onclick="generate()">⚡ Generar presentación</button>
+      <span class="cfg-lbl">Slides:</span>
+      <select id="nsl"><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="40">40</option><option value="50" selected>50</option></select>
+      <button class="btn btn-navy" id="genBtn" disabled onclick="generate()">⚡ Generar esquema</button>
     </div>
-    <div class="output" id="out">
-      <div class="empty">
-        <div class="empty-icon">📊</div>
-        <h3>Selecciona un tema</h3>
-        <p>Elige un módulo del menú. Introduce tu API key arriba, selecciona nivel y número de slides.</p>
+
+    <!-- CONTENT AREA -->
+    <div class="content-area">
+      <!-- SLIDES PANEL -->
+      <div class="slides-panel" id="slidesPanel">
+        <div class="center-msg" id="emptyMsg">
+          <div class="icon">📊</div>
+          <h3>Selecciona un tema</h3>
+          <p>Elige un módulo del menú izquierdo, configura el nivel y el número de slides, y genera el esquema para editarlo antes de exportar.</p>
+        </div>
+      </div>
+
+      <!-- EDITOR PANEL -->
+      <div class="editor-panel hidden" id="editorPanel">
+        <div class="editor-header">
+          <h3 id="editorTitle">Editar diapositiva</h3>
+          <button onclick="closeEditor()" style="background:transparent;border:none;color:rgba(255,255,255,.6);font-size:18px;cursor:pointer;line-height:1">×</button>
+        </div>
+        <div class="editor-body" id="editorBody"></div>
+        <div class="editor-footer">
+          <button class="btn btn-blue" onclick="saveEdit()" style="flex:1">✓ Guardar cambios</button>
+          <button class="btn btn-outline" onclick="closeEditor()">Cancelar</button>
+        </div>
       </div>
     </div>
-    <div id="acts" style="display:none">
-      <div class="acts">
-        <button class="ab dl" id="dlBtn" onclick="downloadPptx()">⬇ Descargar .pptx</button>
-        <button class="ab" onclick="copyTxt()">📋 Copiar texto</button>
-        <button class="ab" onclick="generate()">↻ Regenerar</button>
-      </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="bottom-bar" id="bottomBar" style="display:none">
+      <button class="btn btn-blue" id="dlBtn" onclick="downloadPptx()">⬇ Descargar .pptx</button>
+      <button class="btn btn-outline" onclick="copyTxt()">📋 Copiar texto</button>
+      <button class="btn btn-outline" onclick="addSlide()">＋ Añadir slide</button>
+      <button class="btn btn-outline" onclick="generate()">↻ Regenerar</button>
+      <span class="slide-count" id="slideCount"></span>
     </div>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/libs/pptxgen.bundle.js"></script>
 <script>
-let topic=null,nivel='facil',lastData=null;
+let topic=null, nivel='facil', slides=[], selectedIdx=null;
 const NAVY='062C3F',BLUE='0085CA',LBLUE='C8DAE2',WHITE='FFFFFF',PALE='F3F3F3';
 const LOGO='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';
 
-// Load saved key
 window.addEventListener('load',()=>{
   const k=localStorage.getItem('afi_key')||'';
   document.getElementById('apiKey').value=k;
-  if(k)document.getElementById('keyStatus').textContent='✓ Guardada';
+  if(k)document.getElementById('keyStatus').textContent='✓';
 });
-
 function saveKey(){
   const k=document.getElementById('apiKey').value.trim();
   localStorage.setItem('afi_key',k);
-  document.getElementById('keyStatus').textContent=k?'✓ Guardada':'';
+  document.getElementById('keyStatus').textContent=k?'✓':'';
 }
-
 function getKey(){return document.getElementById('apiKey').value.trim();}
-
 function sel(btn){
   document.querySelectorAll('.t-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   topic=btn.dataset.name;
   document.getElementById('genBtn').disabled=false;
 }
-
 function setLvl(l){
   nivel=l;
   document.getElementById('lvlF').className='lvl-btn'+(l==='facil'?' on':'');
   document.getElementById('lvlT').className='lvl-btn'+(l==='tecnico'?' on':'');
 }
-
 function prog(msg,pct){
-  const b=document.getElementById('out').querySelector('.prog-bar');
-  const l=document.getElementById('out').querySelector('.prog-lbl');
-  const p=document.getElementById('out').querySelector('.prog-pct');
+  const b=document.querySelector('.prog-bar');
+  const l=document.querySelector('.prog-lbl');
+  const p=document.querySelector('.prog-pct');
   if(b)b.style.width=pct+'%';
   if(l)l.textContent=msg;
   if(p)p.textContent=Math.round(pct)+'%';
 }
-
-async function api(prompt){
+async function apiCall(prompt){
   const key=getKey();
-  if(!key)throw new Error('Introduce tu API key de Anthropic en la esquina superior derecha');
-  let r;
-  try{
-    r=await fetch('https://api.anthropic.com/v1/messages',{
+  if(!key)throw new Error('Introduce tu API key arriba a la derecha');
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
     method:'POST',
     headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:'claude-opus-4-5',max_tokens:4000,messages:[{role:'user',content:prompt}]})
+    body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:4000,messages:[{role:'user',content:prompt}]})
   });
-  }catch(fetchErr){
-    if(fetchErr.name==='TypeError')throw new Error('Error de red/CORS. Abre el archivo en Chrome o Edge, no en Safari. Detalle: '+fetchErr.message);
-    throw fetchErr;
-  }
-  if(!r.ok){const t=await r.text();throw new Error('HTTP '+r.status+' — '+t.slice(0,200));}
+  if(!r.ok){const t=await r.text();throw new Error('HTTP '+r.status+': '+t.slice(0,150));}
   const d=await r.json();
   if(d.error)throw new Error(d.error.message);
   return d.content.map(i=>i.text||'').join('').replace(/```json|```/g,'').trim();
@@ -249,31 +304,31 @@ async function api(prompt){
 async function generate(){
   if(!topic)return;
   const key=getKey();
-  if(!key){alert('Introduce tu API key de Anthropic arriba (sk-ant-...)');return;}
+  if(!key){alert('Introduce tu API key arriba a la derecha');return;}
   const total=parseInt(document.getElementById('nsl').value);
   const btn=document.getElementById('genBtn');
   btn.disabled=true;
-  document.getElementById('acts').style.display='none';
+  closeEditor();
+  document.getElementById('bottomBar').style.display='none';
   const nvl=nivel==='facil'
-    ?'NIVEL FÁCIL: lenguaje accesible sin jerga técnica, analogías cotidianas, ejemplos simples en euros, ideal para alguien sin formación financiera previa'
-    :'NIVEL MUY TÉCNICO: terminología profesional CFA, fórmulas matemáticas completas, referencias académicas (Fama, Markowitz, Black-Scholes), datos empíricos, profundidad de máster en finanzas';
+    ?'NIVEL FÁCIL: lenguaje accesible, sin jerga, analogías cotidianas, ejemplos simples en euros'
+    :'NIVEL TÉCNICO: terminología CFA, fórmulas, referencias académicas, datos empíricos';
   const ns=total<=10?2:total<=20?3:total<=35?4:5;
-  document.getElementById('out').innerHTML=
+  document.getElementById('slidesPanel').innerHTML=
     '<div class="prog-wrap"><div class="spin"></div>'+
-    '<p class="prog-lbl">Diseñando estructura...</p>'+
+    '<p class="prog-lbl">Generando esquema...</p>'+
     '<div class="prog-track"><div class="prog-bar"></div></div>'+
     '<span class="prog-pct">5%</span></div>';
   try{
     prog('Planificando '+total+' diapositivas...',10);
-    const p1='Eres profesor universitario experto en finanzas, estilo AFI (Analistas Financieros Internacionales).\n'+
+    const p1='Eres profesor universitario experto en finanzas estilo AFI.\n'+
       'Crea esquema de EXACTAMENTE '+total+' diapositivas sobre: '+topic+'\n'+
       nvl+'\n'+
-      'Reglas: slide 1=portada, slide 2=indice con todas las secciones, distribuye en '+ns+' secciones (cada seccion empieza con tipo seccion), ultima slide=conclusiones.\n'+
-      'Tipos disponibles: portada, indice, seccion, contenido, comparacion, cita\n'+
-      'Varia los tipos para que no sean todos contenido. Usa comparacion y cita intercaladas.\n'+
-      'Responde SOLO JSON valido sin markdown:\n'+
+      'Reglas: slide 1=portada, slide 2=indice, '+ns+' secciones (cada una empieza con tipo seccion), ultima=conclusiones.\n'+
+      'Tipos: portada, indice, seccion, contenido, comparacion, cita. Varía los tipos.\n'+
+      'Responde SOLO JSON sin markdown:\n'+
       '{"titulo":"...","subtitulo":"...","autor":"AFI Educacion Financiera","fecha":"2026","esquema":[{"numero":1,"tipo":"portada","titulo":"...","nota":"..."},...,{"numero":'+total+',"tipo":"contenido","titulo":"Conclusiones clave","nota":"resumen"}]}';
-    const s1=await api(p1);
+    const s1=await apiCall(p1);
     const schema=JSON.parse(s1);
     const esq=schema.esquema||[];
     const BATCH=8,batches=[];
@@ -284,16 +339,16 @@ async function generate(){
       const grp=batches.slice(c,c+5);
       await Promise.all(grp.map(async batch=>{
         const nums=batch.map(s=>s.numero).join(',');
-        const p2='Eres profesor universitario experto en finanzas, estilo AFI.\n'+
+        const p2='Eres profesor experto en finanzas estilo AFI.\n'+
           'Presentacion: '+topic+' ('+total+' slides). '+nvl+'.\n'+
-          'Genera contenido DETALLADO Y RICO de estas slides (numeros '+nums+').\n'+
-          'Usa ejemplos concretos en euros, BCE, IBEX-35, mercados europeos.\n'+
+          'Genera contenido DETALLADO de slides numeros '+nums+'.\n'+
+          'Ejemplos en euros, BCE, IBEX-35.\n'+
           'Esquema: '+JSON.stringify(batch)+'\n'+
-          'Responde SOLO array JSON con '+batch.length+' objetos sin markdown:\n'+
-          '[{"numero":N,"tipo":"tipo","titulo":"titulo","subtitulo":"etiqueta seccion corta (solo tipo contenido)","contenido":"parrafo rico de introduccion","items":["bullet 1 detallado","bullet 2","bullet 3","bullet 4","bullet 5"],"autor":"si es cita","col1":{"titulo":"","items":[]},"col2":{"titulo":"","items":[]}}]\n'+
-          'Tipos: portada->contenido breve. indice->items=nombres secciones. seccion->solo titulo. contenido->contenido+items 4-6 bullets. comparacion->col1+col2. cita->contenido(frase)+autor.';
+          'Responde SOLO array JSON con '+batch.length+' objetos:\n'+
+          '[{"numero":N,"tipo":"tipo","titulo":"...","subtitulo":"etiqueta corta opcional","contenido":"parrafo","items":["bullet 1","bullet 2","bullet 3","bullet 4","bullet 5"],"autor":"si cita","col1":{"titulo":"","items":[]},"col2":{"titulo":"","items":[]}}]\n'+
+          'portada:contenido breve. indice:items=secciones. seccion:solo titulo. contenido:contenido+items 4-6. comparacion:col1+col2. cita:contenido+autor.';
         try{
-          const r2=await api(p2);
+          const r2=await apiCall(p2);
           JSON.parse(r2).forEach(sl=>{
             const idx=esq.findIndex(e=>e.numero===sl.numero);
             if(idx!==-1)all[idx]=sl;
@@ -305,36 +360,48 @@ async function generate(){
           });
         }
         done++;
-        prog('Generando... ('+done+'/'+batches.length+' bloques listos)',15+done/batches.length*80);
+        prog('Generando... ('+done+'/'+batches.length+' bloques)',15+done/batches.length*80);
       }));
     }
     all.forEach((s,i)=>{if(!s)all[i]={numero:esq[i]?.numero||i+1,tipo:'contenido',titulo:'Diapositiva '+(i+1),items:[]};});
-    lastData={titulo:schema.titulo,subtitulo:schema.subtitulo,autor:schema.autor,fecha:schema.fecha,diapositivas:all,nivel};
-    prog('¡Listo!',100);
-    renderSlides(lastData);
-    document.getElementById('acts').style.display='block';
+    slides=all;
+    renderAll();
+    document.getElementById('bottomBar').style.display='flex';
+    updateCount();
   }catch(err){
-    document.getElementById('out').innerHTML=
-      '<div class="err"><div style="font-size:36px">⚠️</div>'+
-      '<h3>Error al generar</h3><p>'+err.message+'</p></div>';
-    console.error(err);
+    document.getElementById('slidesPanel').innerHTML=
+      '<div class="center-msg"><div class="icon">⚠️</div><h3>Error</h3><p>'+err.message+'</p></div>';
   }
   btn.disabled=false;
 }
 
-function renderSlides(data){
-  const out=document.getElementById('out');
-  out.innerHTML='';
-  const wrap=document.createElement('div');
-  wrap.className='slides';
-  data.diapositivas.forEach(sl=>{
-    const card=document.createElement('div');
-    card.className='sc';
-    const hClass='sh'+(sl.tipo==='portada'?' cover':sl.tipo==='seccion'?' sect':'');
-    let h='<div class="'+hClass+'"><span class="snum">'+sl.numero+'</span><span class="stitle">'+(sl.titulo||'')+'</span>';
-    if(sl.subtitulo&&sl.tipo==='contenido')h+='<span class="stag">'+sl.subtitulo+'</span>';
-    h+='</div>';
-    let b='<div class="sb">';
+function renderAll(){
+  const panel=document.getElementById('slidesPanel');
+  panel.innerHTML='';
+  const list=document.createElement('div');
+  list.className='slides-list';
+  slides.forEach((sl,i)=>list.appendChild(makeCard(sl,i)));
+  // Add slide button
+  const addBtn=document.createElement('button');
+  addBtn.className='add-slide-btn';
+  addBtn.innerHTML='＋ Añadir diapositiva';
+  addBtn.onclick=addSlide;
+  list.appendChild(addBtn);
+  panel.appendChild(list);
+  updateCount();
+}
+
+function makeCard(sl,i){
+  const card=document.createElement('div');
+  card.className='sc'+(selectedIdx===i?' selected':'');
+  card.dataset.idx=i;
+  const hClass='sh'+(sl.tipo==='portada'?' cover':sl.tipo==='seccion'?' sect':'');
+  let h='<div class="'+hClass+'"><span class="snum">'+sl.numero+'</span><span class="stitle">'+(sl.titulo||'')+'</span>';
+  if(sl.subtitulo&&sl.tipo==='contenido')h+='<span class="stag">'+sl.subtitulo+'</span>';
+  h+='</div>';
+  let b='';
+  if(sl.tipo!=='seccion'){
+    b='<div class="sb">';
     if(sl.tipo==='indice'){
       b+='<div class="idx-list">'+(sl.items||[]).map((it,j)=>'<div class="idx-item"><div class="idx-n">'+(j+1)+'</div><span>'+it+'</span></div>').join('')+'</div>';
     }else if(sl.tipo==='comparacion'&&sl.col1&&sl.col2){
@@ -342,27 +409,156 @@ function renderSlides(data){
       b+='<div class="two-col">'+rc(sl.col1)+rc(sl.col2)+'</div>';
     }else if(sl.tipo==='cita'){
       b+='<blockquote>'+(sl.contenido||'')+'</blockquote>';
-      if(sl.autor)b+='<p style="text-align:right;font-size:10px;color:#9CA3AF;margin-top:5px">— '+sl.autor+'</p>';
-    }else if(sl.tipo!=='seccion'){
+      if(sl.autor)b+='<p style="text-align:right;font-size:10px;color:#9CA3AF;margin-top:4px">— '+sl.autor+'</p>';
+    }else{
       if(sl.contenido)b+='<p>'+sl.contenido+'</p>';
       if(sl.items&&sl.items.length)b+='<ul>'+sl.items.map(it=>'<li>'+it+'</li>').join('')+'</ul>';
     }
     b+='</div>';
-    card.innerHTML=h+(sl.tipo!=='seccion'?b:'');
-    wrap.appendChild(card);
-  });
-  out.appendChild(wrap);
+  }
+  const toolbar='<div class="sc-toolbar">'+
+    '<button class="sc-tool" title="Editar" onclick="openEditor('+i+',event)">✏️</button>'+
+    '<button class="sc-tool" title="Duplicar" onclick="duplicateSlide('+i+',event)">📋</button>'+
+    '<button class="sc-tool del" title="Eliminar" onclick="deleteSlide('+i+',event)">🗑️</button>'+
+    '</div>';
+  card.innerHTML=h+b+toolbar;
+  card.onclick=(e)=>{if(!e.target.closest('.sc-toolbar'))openEditor(i,e);};
+  return card;
+}
+
+function openEditor(i,e){
+  if(e)e.stopPropagation();
+  selectedIdx=i;
+  const sl=slides[i];
+  const panel=document.getElementById('editorPanel');
+  const body=document.getElementById('editorBody');
+  document.getElementById('editorTitle').textContent='Slide '+sl.numero+' — Editar';
+  panel.classList.remove('hidden');
+  // Render editor fields
+  let html='<div class="editor-field"><label>Tipo</label><select id="e-tipo" onchange="onTipoChange()">'+
+    ['portada','indice','seccion','contenido','comparacion','cita'].map(t=>'<option value="'+t+'"'+(sl.tipo===t?' selected':'')+'>'+t+'</option>').join('')+
+    '</select></div>';
+  html+='<div class="editor-field"><label>Título</label><input id="e-titulo" value="'+esc(sl.titulo||'')+'"></div>';
+  if(sl.tipo==='contenido')
+    html+='<div class="editor-field"><label>Etiqueta sección</label><input id="e-subtitulo" value="'+esc(sl.subtitulo||'')+'"></div>';
+  if(['portada','contenido','cita'].includes(sl.tipo))
+    html+='<div class="editor-field"><label>'+(sl.tipo==='cita'?'Frase':'Párrafo introductorio')+'</label><textarea id="e-contenido">'+esc(sl.contenido||'')+'</textarea></div>';
+  if(sl.tipo==='cita')
+    html+='<div class="editor-field"><label>Autor</label><input id="e-autor" value="'+esc(sl.autor||'')+'"></div>';
+  if(['indice','contenido'].includes(sl.tipo)){
+    html+='<div class="editor-field"><label>Puntos</label><div class="items-list" id="e-items">';
+    (sl.items||[]).forEach((it,j)=>{
+      html+='<div class="item-row"><textarea data-j="'+j+'">'+(it||'')+'</textarea>'+
+        '<button class="item-del" onclick="delItem('+j+')">×</button></div>';
+    });
+    html+='</div><button class="add-item-btn" onclick="addItem()">＋ Añadir punto</button></div>';
+  }
+  if(sl.tipo==='comparacion'){
+    html+='<div class="editor-field"><label>Columna izquierda — título</label><input id="e-col1t" value="'+esc((sl.col1||{}).titulo||'')+'"></div>';
+    html+='<div class="editor-field"><label>Columna izquierda — puntos</label><textarea id="e-col1i" style="min-height:80px">'+esc(((sl.col1||{}).items||[]).join('\n'))+'</textarea></div>';
+    html+='<div class="editor-field"><label>Columna derecha — título</label><input id="e-col2t" value="'+esc((sl.col2||{}).titulo||'')+'"></div>';
+    html+='<div class="editor-field"><label>Columna derecha — puntos</label><textarea id="e-col2i" style="min-height:80px">'+esc(((sl.col2||{}).items||[]).join('\n'))+'</textarea></div>';
+  }
+  body.innerHTML=html;
+  // Highlight selected card
+  document.querySelectorAll('.sc').forEach((c,idx)=>c.classList.toggle('selected',idx===i));
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function onTipoChange(){
+  if(selectedIdx===null)return;
+  const tipo=document.getElementById('e-tipo').value;
+  slides[selectedIdx].tipo=tipo;
+  openEditor(selectedIdx,null);
+}
+
+function addItem(){
+  const container=document.getElementById('e-items');
+  if(!container)return;
+  const items=container.querySelectorAll('textarea');
+  const j=items.length;
+  const row=document.createElement('div');
+  row.className='item-row';
+  row.innerHTML='<textarea data-j="'+j+'"></textarea><button class="item-del" onclick="delItem('+j+')">×</button>';
+  container.appendChild(row);
+}
+
+function delItem(j){
+  const container=document.getElementById('e-items');
+  if(!container)return;
+  const rows=container.querySelectorAll('.item-row');
+  if(rows[j])rows[j].remove();
+}
+
+function saveEdit(){
+  if(selectedIdx===null)return;
+  const sl=slides[selectedIdx];
+  sl.tipo=document.getElementById('e-tipo')?.value||sl.tipo;
+  sl.titulo=document.getElementById('e-titulo')?.value||sl.titulo;
+  sl.subtitulo=document.getElementById('e-subtitulo')?.value||'';
+  sl.contenido=document.getElementById('e-contenido')?.value||'';
+  sl.autor=document.getElementById('e-autor')?.value||'';
+  // Items
+  const itemEls=document.querySelectorAll('#e-items textarea');
+  if(itemEls.length)sl.items=[...itemEls].map(t=>t.value).filter(v=>v.trim());
+  // Comparacion
+  const c1t=document.getElementById('e-col1t');
+  const c1i=document.getElementById('e-col1i');
+  const c2t=document.getElementById('e-col2t');
+  const c2i=document.getElementById('e-col2i');
+  if(c1t){
+    sl.col1={titulo:c1t.value,items:c1i.value.split('\n').filter(v=>v.trim())};
+    sl.col2={titulo:c2t.value,items:c2i.value.split('\n').filter(v=>v.trim())};
+  }
+  renderAll();
+  closeEditor();
+}
+
+function closeEditor(){
+  document.getElementById('editorPanel').classList.add('hidden');
+  selectedIdx=null;
+  document.querySelectorAll('.sc').forEach(c=>c.classList.remove('selected'));
+}
+
+function deleteSlide(i,e){
+  if(e)e.stopPropagation();
+  if(!confirm('¿Eliminar esta diapositiva?'))return;
+  slides.splice(i,1);
+  slides.forEach((s,idx)=>s.numero=idx+1);
+  if(selectedIdx===i)closeEditor();
+  renderAll();
+}
+
+function duplicateSlide(i,e){
+  if(e)e.stopPropagation();
+  const copy=JSON.parse(JSON.stringify(slides[i]));
+  slides.splice(i+1,0,copy);
+  slides.forEach((s,idx)=>s.numero=idx+1);
+  renderAll();
+}
+
+function addSlide(){
+  const newSlide={numero:slides.length+1,tipo:'contenido',titulo:'Nueva diapositiva',contenido:'',items:['Punto 1','Punto 2','Punto 3']};
+  slides.push(newSlide);
+  renderAll();
+  setTimeout(()=>openEditor(slides.length-1,null),100);
+}
+
+function updateCount(){
+  const el=document.getElementById('slideCount');
+  if(el)el.textContent=slides.length+' diapositivas';
 }
 
 async function downloadPptx(){
-  if(!lastData)return;
+  if(!slides.length)return;
   const btn=document.getElementById('dlBtn');
   btn.disabled=true;btn.textContent='⏳ Generando...';
   try{
     const pptx=new PptxGenJS();
-    pptx.layout='LAYOUT_WIDE';pptx.title=lastData.titulo;
+    pptx.layout='LAYOUT_WIDE';pptx.title=slides[0]?.titulo||topic;
     const W=13.33,H=7.5;
-    for(const sl of lastData.diapositivas){
+    for(const sl of slides){
       const s=pptx.addSlide();
       const dark=sl.tipo==='portada'||sl.tipo==='seccion';
       s.background={color:dark?NAVY:WHITE};
@@ -372,8 +568,8 @@ async function downloadPptx(){
       if(sl.tipo==='portada'){
         s.addShape(pptx.ShapeType.rect,{x:.5,y:.9,w:.08,h:2.0,fill:{color:BLUE},line:{color:'transparent'}});
         s.addText(sl.titulo||'',{x:.75,y:.9,w:8,h:2.0,fontSize:34,bold:true,color:WHITE,fontFace:'Calibri',align:'left',valign:'middle',wrap:true});
-        s.addText(lastData.subtitulo||'',{x:.75,y:3.1,w:7.5,h:.5,fontSize:15,color:LBLUE,fontFace:'Calibri'});
-        s.addText((nivel==='facil'?'Nivel Introductorio':'Nivel Avanzado / Técnico')+'\n'+(lastData.autor||'')+'\n'+(lastData.fecha||''),{x:.75,y:3.75,w:7,h:1.2,fontSize:12,color:'AAAAAA',fontFace:'Calibri',valign:'top'});
+        s.addText(sl.contenido||'',{x:.75,y:3.1,w:7.5,h:.5,fontSize:15,color:LBLUE,fontFace:'Calibri'});
+        s.addText((nivel==='facil'?'Nivel Introductorio':'Nivel Avanzado')+'\nAFI Educación Financiera\n2026',{x:.75,y:3.75,w:7,h:1.2,fontSize:12,color:'AAAAAA',fontFace:'Calibri',valign:'top'});
       }else if(sl.tipo==='seccion'){
         s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:.15,h:H,fill:{color:BLUE},line:{color:'transparent'}});
         s.addText(sl.titulo||'',{x:.4,y:1.6,w:8,h:3.5,fontSize:40,bold:true,color:WHITE,fontFace:'Calibri',align:'left',valign:'middle',wrap:true});
@@ -425,28 +621,29 @@ async function downloadPptx(){
         });
       }
     }
-    const fn='AFI_'+topic.slice(0,35).replace(/[^a-zA-ZáéíóúñÑ ]/g,'').trim().replace(/ +/g,'_')+'_'+(nivel==='facil'?'Basico':'Tecnico')+'.pptx';
+    const fn='AFI_'+(topic||'Presentacion').slice(0,35).replace(/[^a-zA-ZáéíóúñÑ ]/g,'').trim().replace(/ +/g,'_')+'_'+(nivel==='facil'?'Basico':'Tecnico')+'.pptx';
     await pptx.writeFile({fileName:fn});
     btn.textContent='✓ Descargado';
     setTimeout(()=>{btn.disabled=false;btn.textContent='⬇ Descargar .pptx';},3000);
   }catch(e){
     console.error(e);btn.disabled=false;btn.textContent='⬇ Descargar .pptx';
-    alert('Error PPTX: '+e.message);
+    alert('Error: '+e.message);
   }
 }
 
 function copyTxt(){
-  if(!lastData)return;
-  let t=lastData.titulo+'\n\n';
-  lastData.diapositivas.forEach(s=>{
+  if(!slides.length)return;
+  let t='';
+  slides.forEach(s=>{
     t+='['+s.numero+'] '+s.titulo+'\n';
     if(s.contenido)t+=s.contenido+'\n';
     (s.items||[]).forEach(i=>t+='• '+i+'\n');
     t+='\n';
   });
   navigator.clipboard.writeText(t);
-  event.target.textContent='✓ Copiado';
-  setTimeout(()=>event.target.textContent='📋 Copiar texto',2000);
+  const btn=event.target;
+  btn.textContent='✓ Copiado';
+  setTimeout(()=>btn.textContent='📋 Copiar texto',2000);
 }
 </script>
 </body>
